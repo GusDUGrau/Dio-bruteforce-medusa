@@ -30,7 +30,7 @@ Primeiro foi validada a conectividade entre o Kali e o Metasploitable 2:
 ```bash
 ping -c 3 192.168.56.101
 ```
-![Teste de conectividade](images/01-ping.png)
+![Teste de conectividade](images/Capturadetela2026-12-20200248.png)
 
 Em seguida, foi feito o mapeamento das portas dos serviços do desafio com o Nmap:
 ```bash
