@@ -68,7 +68,7 @@ Acessando `http://192.168.56.101/dvwa` com nível de segurança **`low`**, foram
 - A aplicação retorna a mensagem `Username and/or password incorrect.` sem bloqueio ou atraso entre tentativas.
 - A página exige um cookie de sessão (`PHPSESSID`) para acesso autenticado.
 
-> *Print desta etapa ainda não disponível na pasta `images/`.*
+> *Print desta etapa ainda não disponível na pasta `images.*
 
 ### 3. SMB (Enumeração e *Password Spraying*)
 Primeiro foi verificada a listagem anônima de compartilhamentos:
@@ -103,9 +103,9 @@ medusa -h 192.168.56.101 -U users.txt -p msfadmin -M smbnt
 ---
 
 ## 💡 Principais Aprendizados
-- Portas 139 e 445: restringir o acesso com firewall e nunca expor o SMB diretamente na internet.
--Login anônimo: desativar o acesso sem autenticação (anonymous/guest) para ninguém listar compartilhamentos livremente.
--Versões antigas: manter o Samba e o sistema sempre atualizados para corrigir falhas conhecidas.
+Portas 139 e 445: restringir o acesso com firewall e nunca expor o SMB diretamente na internet.
+Login anônimo: desativar o acesso sem autenticação (anonymous/guest) para ninguém listar compartilhamentos livremente.
+Versões antigas: manter o Samba e o sistema sempre atualizados para corrigir falhas conhecidas.
 Protocolo obsoleto: desabilitar o SMB1 e usar versões mais seguras (SMBv2/SMBv3).
 
 ---
