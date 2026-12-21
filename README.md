@@ -30,7 +30,7 @@ Primeiro foi validada a conectividade entre o Kali e o Metasploitable 2:
 ```bash
 ping -c 3 192.168.56.101
 ```
-![Teste de conectividade](images/Capturadetela2026-12-20200248.png)
+![Teste de conectividade](images/01-ping.png)
 
 Em seguida, foi feito o mapeamento das portas dos serviços do desafio com o Nmap:
 ```bash
@@ -50,13 +50,16 @@ Resultados encontrados:
 ### 1. FTP (Força Bruta com Medusa)
 Foram criadas duas wordlists simples na pasta `wordlists/` (`users.txt` e `passwords.txt`), com uma tentativa por linha.
 
+![Wordlist de usuários](images/03-wordlist-users.png)
+![Wordlist de senhas](images/04-wordlist-passwords.png)
+
 Comando executado:
 ```bash
 medusa -h 192.168.56.101 -U users.txt -P passwords.txt -M ftp
 ```
 **Resultado:** credencial encontrada em `192.168.56.101`: `msfadmin` / `msfadmin` (`[SUCCESS]`).
 
-![Teste FTP com Medusa](images/03-medusa-ftp.png)
+![Teste FTP com Medusa](images/05-medusa-ftp.png)
 
 ### 2. Formulário Web (DVWA)
 Acessando `http://192.168.56.101/dvwa` com nível de segurança **`low`**, foram observados os seguintes pontos ao enviar um login inválido:
@@ -65,7 +68,7 @@ Acessando `http://192.168.56.101/dvwa` com nível de segurança **`low`**, foram
 - A aplicação retorna a mensagem `Username and/or password incorrect.` sem bloqueio ou atraso entre tentativas.
 - A página exige um cookie de sessão (`PHPSESSID`) para acesso autenticado.
 
-![Formulário Brute Force no DVWA](images/04-dvwa-brute.png)
+> *Print desta etapa ainda não disponível na pasta `images/`.*
 
 ### 3. SMB (Enumeração e *Password Spraying*)
 Primeiro foi verificada a listagem anônima de compartilhamentos:
@@ -77,7 +80,7 @@ smbclient -L //192.168.56.101 -N
 - Versão antiga exposta: `Samba 3.0.20-Debian`.
 - Protocolo obsoleto habilitado: **SMB1**.
 
-![Enumeração SMB](images/05-smbclient.png)
+![Enumeração SMB](images/06-smbclient.png)
 
 Depois foi realizado um *password spraying* (uma única senha contra vários usuários):
 ```bash
@@ -85,7 +88,7 @@ medusa -h 192.168.56.101 -U users.txt -p msfadmin -M smbnt
 ```
 **Resultado:** acesso confirmado para `msfadmin` / `msfadmin` com permissão administrativa (`ADMIN$ - Access Allowed`).
 
-![Password Spraying SMB](images/06-medusa-smb.png)
+![Password Spraying SMB](images/07-medusa-smb.png)
 
 ---
 
@@ -114,5 +117,11 @@ Protocolo obsoleto: desabilitar o SMB1 e usar versões mais seguras (SMBv2/SMBv3
 │   ├── users.txt
 │   └── passwords.txt
 └── images/
-    └── (capturas de tela do laboratório)
+    ├── 01-ping.png
+    ├── 02-nmap.png
+    ├── 03-wordlist-users.png
+    ├── 04-wordlist-passwords.png
+    ├── 05-medusa-ftp.png
+    ├── 06-smbclient.png
+    └── 07-medusa-smb.png
 ```
